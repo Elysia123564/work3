@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>轻音乐阅读夜 · Soft Music Reading</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background-color: #fdf6f8;
+      color: #4a353b;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.85;
+      text-align: center;
+    }
+
+    .page {
+      display: inline-block;
+      background-color: #FFE6EE;
+      box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+      text-align: left;
+      max-width: 720px;
+    }
+
+    .page > div {
+      padding: 24px 42px;
+    }
+
+    /* ③ 并集选择器 */
+    h1, h2, h3, h4, h5, h6 {
+      color: #6d2e46;
+      font-family: "Songti SC", "STSong", "PingFang SC", serif;
+      letter-spacing: 0.8px;
+      margin-top: 0;
+    }
+
+    .header-box {
+      border-bottom: 2px solid rgba(173, 94, 122, 0.22);
+      padding-top: 36px;
+      padding-bottom: 22px;
+      text-align: center;
+    }
+
+    .header-box h1 {
+      font-size: 28px;
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      border-left: 4px solid #c96486;
+      padding-left: 12px;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      border-left: 4px solid #c96486;
+      padding-left: 12px;
+    }
+
+    p {
+      margin: 12px 0;
+      font-size: 15px;
+      color: #4f3a40;
+    }
+
+    /* ⑥ 伪元素 */
+    p::first-letter {
+      font-size: 1.28em;
+      font-weight: bold;
+      color: #9e3358;
+    }
+
+    div::first-line {
+      font-weight: 500;
+    }
+
+    /* ④ ID 选择器：需显示强调（放大 / 加粗 / 特殊颜色） */
+    p#intro {
+      font-size: 17px;
+      font-weight: bold;
+      color: #9c224c;
+      background-color: #fff5f8;
+      padding: 14px 18px;
+      border-left: 4px solid #c43b6b;
+      border-radius: 6px;
+      margin-top: 18px;
+    }
+
+    /* 表格样式 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fffafc;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(138, 69, 93, 0.08);
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f4d2de;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f7cad8;
+      color: #5b2035;
+      font-weight: bold;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ① 后代选择器：仅当 div 里的 table 里有超级链接才会触发 */
+    div table a {
+      color: #a6325b;
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #ffeaf1;
+    }
+
+    /* ② 链接伪类 */
+    a:link {
+      text-decoration: none;
+    }
+
+    a:visited {
+      opacity: 0.92;
+    }
+
+    a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    a:active {
+      opacity: 0.72;
+    }
+
+    .links-wrap {
+      text-align: center;
+      padding-top: 12px;
+      padding-bottom: 16px;
+    }
+
+    /* ⑤ 带类名的链接 */
+    a.red {
+      display: inline-block;
+      background-color: #d1496b;
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 6px 10px;
+      box-shadow: 0 4px 12px rgba(209, 73, 107, 0.25);
+    }
+
+    a.blue {
+      display: inline-block;
+      background-color: #4a7eb5;
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 6px 10px;
+      box-shadow: 0 4px 12px rgba(74, 126, 181, 0.25);
+    }
+
+    /* ⑤ 底部公告区 */
+    .notice {
+      background-color: #fff7fa;
+      border-top: 1px dashed #df9db3;
+      margin-top: 10px;
+      padding-top: 22px;
+      padding-bottom: 32px;
+    }
+
+    .notice p {
+      font-size: 13.5px;
+      color: #6b4e57;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- ① 顶部标题区 -->
+    <div class="header-box">
+      <h1>轻音乐阅读夜 · Soft Music Reading</h1>
+    </div>
+
+    <!-- ② 活动介绍区 -->
+    <div>
+      <h2 id="intro">夜色与琴声里的慢读时光</h2>
+      <p>
+        当傍晚的风轻轻吹过校园的林荫道，我们想为你留出一盏暖黄的小台灯。在这里，原声吉他与柔和钢琴曲会化作背景里的轻音乐风，陪你把白天的喧嚣慢慢放轻，让呼吸与书页翻动的节奏一起静下来。
+      </p>
+      <p>
+        本次轻音乐阅读夜不设发言压力，也不必赶着读完一整本书。你可以带着自己喜欢的散文集、诗集或随笔前来，在舒缓的旋律里安静品读，也可以在休息间隙与身旁的伙伴轻声分享一句触动心弦的段落。
+      </p>
+      <p id="intro">
+        重要提示：活动全程保持轻声细语，请将手机调至静音或震动模式；现场备有热洋甘菊茶与软垫座椅，建议提前十分钟到场挑选自己喜欢的角落。
+      </p>
+    </div>
+
+    <!-- ③ 活动报名信息表格区 -->
+    <div>
+      <h3>本期报名成员与阅读状态</h3>
+      <table>
+        <tr>
+          <th>报名成员</th>
+          <th>携带书目</th>
+          <th>伴读乐器</th>
+          <th>阅读状态</th>
+          <th>书目笔记</th>
+        </tr>
+        <tr>
+          <td>林初夏</td>
+          <td>《山茶文具店》</td>
+          <td>原声木吉他</td>
+          <td>专注中</td>
+          <td><a href="#intro">查看简介</a></td>
+        </tr>
+        <tr>
+          <td>周予安</td>
+          <td>《月亮与六便士》</td>
+          <td>轻柔钢琴曲</td>
+          <td>松弛中</td>
+          <td><a href="#intro">查看简介</a></td>
+        </tr>
+        <tr>
+          <td>苏念白</td>
+          <td>《在轮下》</td>
+          <td>大提琴独奏</td>
+          <td>聆听中</td>
+          <td><a href="#intro">查看简介</a></td>
+        </tr>
+        <tr>
+          <td>陈星眠</td>
+          <td>《小王子》</td>
+          <td>尤克里里</td>
+          <td>专注中</td>
+          <td><a href="#intro">查看简介</a></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ④ 页面链接区 -->
+    <div>
+      <div class="links-wrap">
+        <a class="red" href="123.html">查看往期活动照片</a>
+        <a class="blue" href="job3.html">在线咨询活动详情</a>
+      </div>
+    </div>
+
+    <!-- ⑤ 底部公告区 -->
+    <div class="notice">
+      <p>
+        活动时间：本周五晚 19:00 — 21:00<br>
+        活动地点：大学生活动中心三楼 302 静读室
+      </p>
+      <p>
+        报名方式：填写上方登记表即可预留席位<br>
+        携带物品：请自备一本纸质书籍，现场免费提供饮品与书签
+      </p>
+      <p>
+        温馨提醒：如遇临时有事无法到场，请提前两小时告知组织同学<br>
+        愿每一段轻柔的旋律与文字，都能陪你度过一个安心夜晚
+      </p>
+    </div>
+  </div>
+</body>
+</html>
